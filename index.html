@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlamAura Beauty | Premium Makeup</title>
+    <meta name="description" content="Discover premium, elegant makeup products at GlamAura Beauty. Glow with elegance and sophistication.">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Glam<span>Aura</span></a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">Collections</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="#" class="nav-icon" aria-label="Search"><i class="fas fa-search"></i></a>
+                <a href="login.html" class="nav-icon" aria-label="Account"><i class="far fa-user"></i></a>
+                <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" class="nav-icon" aria-label="Cart">
+                    <i class="fab fa-opencart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">New Collection</span>
+                    <h1 class="hero-title">Glow with Elegance</h1>
+                    <p class="hero-desc">Discover our premium range of makeup designed to highlight your natural beauty and sophistication.</p>
+                    <div class="hero-btn">
+                        <a href="#featured" class="btn btn-primary">Shop Collection</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products Section -->
+        <section id="featured" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Now</h2>
+                    <p class="section-subtitle">Our most loved beauty essentials</p>
+                </div>
+
+                <div class="product-grid" id="featured-products">
+                    <!-- Products will be dynamically inserted here via JS, but providing HTML fallback for SEO/initial load -->
+                    
+                    <div class="product-card">
+                        <div class="badge-sale">Bestseller</div>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Luminous Foundation">
+                            <div class="product-actions">
+                                <button class="action-btn add-to-wishlist" data-id="1" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                                <button class="action-btn add-to-cart" data-id="1" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <a href="product-details.html?id=1" class="action-btn" title="View Details"><i class="far fa-eye"></i></a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Face</span>
+                            <h3 class="product-title"><a href="product-details.html?id=1">Luminous Silk Foundation</a></h3>
+                            <div class="product-price">$48.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Velvet Matte Lipstick">
+                            <div class="product-actions">
+                                <button class="action-btn add-to-wishlist" data-id="2" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                                <button class="action-btn add-to-cart" data-id="2" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <a href="product-details.html?id=2" class="action-btn" title="View Details"><i class="far fa-eye"></i></a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Lips</span>
+                            <h3 class="product-title"><a href="product-details.html?id=2">Velvet Matte Lipstick</a></h3>
+                            <div class="product-price">$32.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="badge-sale">New</div>
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Radiance Eyeshadow Palette">
+                            <div class="product-actions">
+                                <button class="action-btn add-to-wishlist" data-id="3" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                                <button class="action-btn add-to-cart" data-id="3" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <a href="product-details.html?id=3" class="action-btn" title="View Details"><i class="far fa-eye"></i></a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Eyes</span>
+                            <h3 class="product-title"><a href="product-details.html?id=3">Radiance Eyeshadow Palette</a></h3>
+                            <div class="product-price">$54.00</div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://images.unsplash.com/photo-1617897903246-719242758050?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Perfecting Concealer">
+                            <div class="product-actions">
+                                <button class="action-btn add-to-wishlist" data-id="4" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                                <button class="action-btn add-to-cart" data-id="4" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <a href="product-details.html?id=4" class="action-btn" title="View Details"><i class="far fa-eye"></i></a>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">Face</span>
+                            <h3 class="product-title"><a href="product-details.html?id=4">Perfecting Concealer</a></h3>
+                            <div class="product-price">$28.00</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Promotional Banner -->
+        <section class="newsletter-bg">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Join the GlamAura Club</h2>
+                    <p>Subscribe to our newsletter to receive exclusive offers, early access to new collections, and expert beauty tips.</p>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color:var(--white);">Glam<span style="color:var(--primary-color);">Aura</span></a>
+                    <p style="margin-top: 20px;">Elevating beauty with premium, cruelty-free cosmetics designed to inspire confidence and sophistication.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">Face Makeup</a></li>
+                        <li><a href="#">Eye Makeup</a></li>
+                        <li><a href="#">Lipstick & Gloss</a></li>
+                        <li><a href="#">Brushes & Tools</a></li>
+                        <li><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Care</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Find a Store</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Ingredients</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GlamAura Beauty. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>

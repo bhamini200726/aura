@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist - GlamAura Beauty</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css"> <!-- Reusing product grid styles -->
+    <link rel="stylesheet" href="css/wishlist.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Glam<span>Aura</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#featured">Shop</a>
+                <a href="#">Collections</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="wishlist.html" class="nav-icon active" aria-label="Wishlist"
+                    style="color:var(--primary-color);">
+                    <i class="fas fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" class="nav-icon" aria-label="Cart">
+                    <i class="fab fa-opencart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="wishlist-section container">
+            <div class="wishlist-header">
+                <h1 class="wishlist-title">My Wishlist</h1>
+                <p class="wishlist-subtitle" id="wishlist-subtitle">0 items</p>
+            </div>
+
+            <div class="wishlist-grid" id="wishlist-container">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Area (same as index) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-bottom: 20px;">
+                <p>&copy; 2026 GlamAura Beauty. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', renderWishlist);
+
+        function renderWishlist() {
+            const container = document.getElementById('wishlist-container');
+            const wishlist = JSON.parse(localStorage.getItem('glamaura_wishlist')) || [];
+
+            document.getElementById('wishlist-subtitle').textContent = `${wishlist.length} item${wishlist.length !== 1 ? 's' : ''}`;
+
+            if (wishlist.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-wishlist">
+                        <i class="far fa-heart"></i>
+                        <h3>Your wishlist is empty</h3>
+                        <p style="margin-bottom:25px; color:var(--text-light);">Save items you love here and review them anytime.</p>
+                        <a href="index.html#featured" class="btn btn-primary">Discover Products</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            wishlist.forEach((item, index) => {
+                html += `
+                    <div class="product-card">
+                        <button class="wishlist-remove-btn" onclick="removeFromWishlist(${index})" title="Remove">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <div class="product-image-container">
+                            <img src="${item.image.replace('w=150', 'w=600')}" alt="${item.name}">
+                            <div class="product-actions">
+                                <button class="action-btn" onclick="moveToCart(${index})" title="Move to Cart" style="width:100%; border-radius:4px; font-family:var(--font-body); font-size:0.9rem; font-weight:700; text-transform:uppercase;">Add to Cart</button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <span class="product-category">${item.category}</span>
+                            <h3 class="product-title"><a href="product-details.html?id=${item.id}">${item.name}</a></h3>
+                            <div class="product-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Sync badge
+            const wishlistCountEl = document.getElementById('wishlist-count');
+            if (wishlistCountEl) wishlistCountEl.textContent = wishlist.length;
+        }
+
+        window.removeFromWishlist = function (index) {
+            let wishlist = JSON.parse(localStorage.getItem('glamaura_wishlist')) || [];
+            if (wishlist[index]) {
+                wishlist.splice(index, 1);
+                localStorage.setItem('glamaura_wishlist', JSON.stringify(wishlist));
+                renderWishlist();
+
+                // Also update badge in main navigation
+                const countBadge = document.getElementById('wishlist-count');
+                if (countBadge) countBadge.textContent = wishlist.length;
+            }
+        };
+
+        window.moveToCart = function (index) {
+            let wishlist = JSON.parse(localStorage.getItem('glamaura_wishlist')) || [];
+            let cart = JSON.parse(localStorage.getItem('glamaura_cart')) || [];
+
+            let item = wishlist[index];
+            if (item) {
+                let existingItem = cart.find(i => i.id === item.id);
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({ ...item, quantity: 1 });
+                }
+                localStorage.setItem('glamaura_cart', JSON.stringify(cart));
+
+                // Remove from wishlist
+                wishlist.splice(index, 1);
+                localStorage.setItem('glamaura_wishlist', JSON.stringify(wishlist));
+
+                renderWishlist();
+
+                // Update cart badge
+                const cartCountEl = document.getElementById('cart-count');
+                if (cartCountEl) {
+                    cartCountEl.textContent = cart.reduce((sum, i) => sum + i.quantity, 0);
+                }
+            }
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,71 @@
+/* Wishlist Page Styles */
+
+.wishlist-section {
+    padding: 120px 0 80px;
+    min-height: calc(100vh - 300px);
+}
+
+.wishlist-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.wishlist-title {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.wishlist-subtitle {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+.empty-wishlist {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.empty-wishlist i {
+    font-size: 4rem;
+    color: var(--border-color);
+    margin-bottom: 20px;
+}
+
+.empty-wishlist h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+/* Reusing .product-card styles from home.css with minor tweaks for wishlist */
+.wishlist-remove-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.wishlist-remove-btn:hover {
+    color: var(--error);
+    transform: scale(1.1);
+}

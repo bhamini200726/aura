@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminous Silk Foundation - GlamAura Beauty</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="header scrolled" id="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Glam<span>Aura</span></a>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#" class="active">Shop</a>
+                <a href="#">Collections</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+
+            <div class="nav-icons">
+                <a href="wishlist.html" class="nav-icon" aria-label="Wishlist">
+                    <i class="far fa-heart"></i>
+                    <span class="badge" id="wishlist-count">0</span>
+                </a>
+                <a href="cart.html" class="nav-icon" aria-label="Cart">
+                    <i class="fab fa-opencart"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </a>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="product-details-section">
+            <div class="container">
+                <div class="product-details-container">
+
+                    <div class="product-gallery">
+                        <div class="product-thumbnails">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                                alt="Thumb 1" class="thumbnail active" onclick="changeImage(this)">
+                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                                alt="Thumb 2" class="thumbnail" onclick="changeImage(this)">
+                            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80"
+                                alt="Thumb 3" class="thumbnail" onclick="changeImage(this)">
+                        </div>
+                        <div class="main-image-container">
+                            <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                                alt="Luminous Silk Foundation" class="main-image" id="main-image">
+                        </div>
+                    </div>
+
+                    <div class="product-info-wrapper">
+                        <div class="breadcrumbs">
+                            <a href="index.html">Home</a> / <a href="#">Face</a> / Luminous Silk Foundation
+                        </div>
+                        <h1 class="pd-title">Luminous Silk Foundation</h1>
+                        <div class="pd-price">$48.00</div>
+
+                        <p class="pd-desc">
+                            Achieve a flawless, radiant complexion with our Luminous Silk Foundation.
+                            Formulated with advanced micro-pearl technology, it glides on seamlessly
+                            to blur imperfections and provide buildable, medium coverage with a luminous finish.
+                        </p>
+
+                        <div class="pd-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                                <input type="number" id="qty-input" class="qty-input" value="1" readonly>
+                                <button class="qty-btn" onclick="updateQty(1)">+</button>
+                            </div>
+                            <button class="btn btn-primary btn-add-cart" id="pd-add-to-cart">Add to Cart</button>
+                            <button class="btn-wish" id="pd-add-to-wishlist" title="Add to Wishlist"><i
+                                    class="far fa-heart"></i></button>
+                        </div>
+
+                        <div class="pd-meta">
+                            <p>SKU: <span>GA-FACE-01F</span></p>
+                            <p>Category: <span>Face Makeup</span></p>
+                            <p>Tags: <span>Foundation, Liquid, Luminous, Vegan</span></p>
+                        </div>
+
+                        <!-- Product Tabs -->
+                        <div class="product-tabs">
+                            <div class="tab-headers">
+                                <div class="tab-header active" onclick="switchTab(event, 'desc-tab')">Description</div>
+                                <div class="tab-header" onclick="switchTab(event, 'ing-tab')">Ingredients</div>
+                                <div class="tab-header" onclick="switchTab(event, 'use-tab')">How to Use</div>
+                            </div>
+                            <div class="tab-content active" id="desc-tab">
+                                <p>This lightweight foundation offers up to 12 hours of luminous wear. Infused with
+                                    hyaluronic acid and rose extract, it keeps skin hydrated and glowing all day long.
+                                    Suitable for all skin types, including sensitive skin.</p>
+                            </div>
+                            <div class="tab-content" id="ing-tab">
+                                <p>Aqua (Water), Cyclopentasiloxane, Glycerin, Titanium Dioxide, Dimethicone, Mica,
+                                    Hyaluronic Acid, Rose Extract, Phenoxyethanol.</p>
+                            </div>
+                            <div class="tab-content" id="use-tab">
+                                <p>Apply 1-2 pumps to the back of your hand. Use a foundation brush or a damp beauty
+                                    sponge to blend into the skin, starting from the center of the face and blending
+                                    outwards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Area (same as index) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-bottom: 20px;">
+                <p>&copy; 2026 GlamAura Beauty. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Gallery Swap
+        function changeImage(el) {
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            let mainSrc = el.src.replace('w=150', 'w=800');
+            document.getElementById('main-image').src = mainSrc;
+        }
+
+        // Quantity Selector
+        function updateQty(change) {
+            let input = document.getElementById('qty-input');
+            let val = parseInt(input.value) + change;
+            if (val > 0 && val <= 10) input.value = val;
+        }
+
+        // Tabs
+        function switchTab(e, tabId) {
+            document.querySelectorAll('.tab-header').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            e.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Simple cart integration
+        document.getElementById('pd-add-to-cart').addEventListener('click', function () {
+            let cart = JSON.parse(localStorage.getItem('glamaura_cart')) || [];
+            let qty = parseInt(document.getElementById('qty-input').value);
+
+            // Fixed details for the demo product
+            let productId = '1';
+            let product = { id: '1', name: 'Luminous Silk Foundation', price: 48.00, image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=150&q=80', category: 'Face' };
+
+            let existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += qty;
+            } else {
+                cart.push({ ...product, quantity: qty });
+            }
+
+            localStorage.setItem('glamaura_cart', JSON.stringify(cart));
+
+            // UX
+            let originalText = this.innerHTML;
+            this.innerHTML = '<i class="fas fa-check"></i> Added';
+            this.style.backgroundColor = 'var(--success)';
+            this.style.borderColor = 'var(--success)';
+
+            // The event listener map in main.js doesn't auto-update count if we skip it, so let's call it manually if it exists.
+            let cartCountEl = document.getElementById('cart-count');
+            if (cartCountEl) {
+                cartCountEl.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+            }
+
+            setTimeout(() => {
+                this.innerHTML = originalText;
+                this.style.backgroundColor = '';
+                this.style.borderColor = '';
+            }, 1000);
+        });
+
+        document.getElementById('pd-add-to-wishlist').addEventListener('click', function () {
+            let wishlist = JSON.parse(localStorage.getItem('glamaura_wishlist')) || [];
+            let productId = '1';
+            let product = { id: '1', name: 'Luminous Silk Foundation', price: 48.00, image: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=150&q=80', category: 'Face' };
+
+            let existingIndex = wishlist.findIndex(item => item.id === productId);
+            if (existingIndex > -1) {
+                wishlist.splice(existingIndex, 1);
+                this.querySelector('i').classList.remove('fas');
+                this.querySelector('i').classList.add('far');
+                this.style.color = '';
+            } else {
+                wishlist.push(product);
+                this.querySelector('i').classList.remove('far');
+                this.querySelector('i').classList.add('fas');
+                this.style.color = 'var(--primary-color)';
+            }
+            localStorage.setItem('glamaura_wishlist', JSON.stringify(wishlist));
+
+            let wishCountEl = document.getElementById('wishlist-count');
+            if (wishCountEl) wishCountEl.textContent = wishlist.length;
+        });
+
+        // Initial setup for wishlist button
+        if ((JSON.parse(localStorage.getItem('glamaura_wishlist')) || []).some(w => w.id === '1')) {
+            let btn = document.getElementById('pd-add-to-wishlist');
+            btn.querySelector('i').classList.remove('far');
+            btn.querySelector('i').classList.add('fas');
+            btn.style.color = 'var(--primary-color)';
+        }
+
+    </script>
+</body>
+
+</html>
